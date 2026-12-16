@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Environment files (keep .env.example, never commit .env)
+.env
+.env.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Data — large files and licensed datasets go here, not in the repo
+data/cuad/CUAD_v1.json
+data/cuad/master_clauses.csv
+data/cuad/*.zip
+data/results/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Browser automation artifacts
+.playwright-cli/
+
+# Internal planning docs
+PROGRESS.md
+PRD.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/

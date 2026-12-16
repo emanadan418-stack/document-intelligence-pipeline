@@ -1,0 +1,35 @@
+# Core PDF parsing
+PyMuPDF>=1.23.0
+
+# AI / LLM
+requests>=2.31.0
+ollama>=0.1.8
+
+# Validation
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# API backend
+fastapi>=0.108.0
+uvicorn[standard]>=0.25.0
+python-multipart>=0.0.6
+
+# Frontend
+streamlit>=1.29.0
+
+# Evaluation / data
+pandas>=2.1.0
+numpy>=1.26.0
+
+# CUAD dataset loading (optional — used in evaluation)
+datasets>=2.16.0
+huggingface-hub>=0.20.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+httpx>=0.26.0
+
+# Optional OCR
+# pytesseract>=0.3.10
+# Pillow>=10.0.0

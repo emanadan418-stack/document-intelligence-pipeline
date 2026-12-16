@@ -1,0 +1,90 @@
+{
+  "file_name": "sample_contract.pdf",
+  "total_pages": 2,
+  "total_words": 312,
+  "parser_used": "pymupdf",
+  "model_used": "llama3.2:3b",
+  "success": true,
+  "latency_seconds": 4.2,
+  "validation_errors": [],
+  "summary": {
+    "contract_title": "Software Services Agreement",
+    "effective_date": "January 15, 2024",
+    "expiration_date": "December 31, 2025",
+    "parties": "Acme Corp and Beta Industries LLC",
+    "governing_law": "Delaware",
+    "renewal_terms": "Automatic one-year renewal with 90 days notice",
+    "notice_period": "60 days prior written notice",
+    "payment_terms": "30 days from invoice",
+    "liability_limitations": "12 months of fees paid",
+    "confidentiality_obligations": "Mutual confidentiality obligations"
+  },
+  "populated_fields": [
+    "contract_title", "effective_date", "expiration_date", "parties",
+    "governing_law", "renewal_terms", "notice_period", "payment_terms",
+    "liability_limitations", "confidentiality_obligations"
+  ],
+  "null_fields": [],
+  "extraction": {
+    "contract_title": {
+      "value": "Software Services Agreement",
+      "evidence": "This Software Services Agreement (\"Agreement\") is entered into as of January 15, 2024",
+      "page_number": 1,
+      "confidence": null
+    },
+    "effective_date": {
+      "value": "January 15, 2024",
+      "evidence": "entered into as of January 15, 2024 (\"Effective Date\")",
+      "page_number": 1,
+      "confidence": null
+    },
+    "expiration_date": {
+      "value": "December 31, 2025",
+      "evidence": "continue until December 31, 2025 (\"Expiration Date\")",
+      "page_number": 1,
+      "confidence": null
+    },
+    "parties": {
+      "value": "Acme Corp and Beta Industries LLC",
+      "evidence": "between Acme Corp, a Delaware corporation (\"Service Provider\"), and Beta Industries LLC",
+      "page_number": 1,
+      "confidence": null
+    },
+    "governing_law": {
+      "value": "Delaware",
+      "evidence": "governed by and construed in accordance with the laws of the State of Delaware",
+      "page_number": 1,
+      "confidence": null
+    },
+    "renewal_terms": {
+      "value": "Automatic one-year renewal with 90 days notice",
+      "evidence": "automatically renew for successive one-year terms unless either party provides written notice of non-renewal at least ninety (90) days prior",
+      "page_number": 1,
+      "confidence": null
+    },
+    "notice_period": {
+      "value": "60 days prior written notice",
+      "evidence": "terminate this Agreement upon sixty (60) days' prior written notice",
+      "page_number": 1,
+      "confidence": null
+    },
+    "payment_terms": {
+      "value": "30 days from invoice",
+      "evidence": "Client shall pay Service Provider the fees set forth in Schedule B within thirty (30) days of receipt of invoice",
+      "page_number": 1,
+      "confidence": null
+    },
+    "liability_limitations": {
+      "value": "12 months of fees paid",
+      "evidence": "THE MAXIMUM LIABILITY OF EITHER PARTY SHALL NOT EXCEED THE AMOUNTS PAID BY CLIENT IN THE TWELVE MONTHS PRECEDING THE CLAIM",
+      "page_number": 2,
+      "confidence": null
+    },
+    "confidentiality_obligations": {
+      "value": "Mutual confidentiality obligations",
+      "evidence": "Each party agrees to maintain the confidentiality of the other party's Confidential Information and not to disclose such information to any third party",
+      "page_number": 2,
+      "confidence": null
+    }
+  }
+}
