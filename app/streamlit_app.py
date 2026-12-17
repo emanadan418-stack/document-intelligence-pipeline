@@ -245,6 +245,8 @@ if "extraction_result" not in st.session_state:
     st.session_state.extraction_result = None
 if "parsed_doc" not in st.session_state:
     st.session_state.parsed_doc = None
+if "extraction_filename" not in st.session_state:
+    st.session_state.extraction_filename = None
 
 
 # ---------------------------------------------------------------------------
@@ -447,11 +449,12 @@ with tab_extract:
                     with st.spinner("Extracting fields — this may take a moment…"):
                         result = extractor.extract(parsed)
                     st.session_state.extraction_result = result
+                    st.session_state.extraction_filename = uploaded_file.name
 
             result = st.session_state.extraction_result
-            if result is not None and (
-                result.file_path == parsed.file_path or not result.success
-            ):
+            # Only show results for the currently uploaded file.
+            # Comparing by filename (not temp path) means results persist across reruns.
+            if result is not None and st.session_state.extraction_filename == uploaded_file.name:
                 if result.success and result.extraction:
                     FIELD_LABELS = {
                         "contract_title":              "Contract Title",
@@ -719,17 +722,17 @@ with tab_about:
 <div style="background:#fff;border:1px solid #DDD6CC;border-radius:7px;
             padding:1rem 1.25rem;margin-bottom:0.75rem;">
   <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;
-              color:#57534E;font-weight:600;margin-bottom:0.5rem;">2 · Start the API</div>
+              color:#57534E;font-weight:600;margin-bottom:0.5rem;">2 · Run the app</div>
   <code style="font-size:0.78rem;color:#6B1B2E;background:#FDF8F2;
-               border-radius:4px;padding:2px 6px;">uvicorn src.api.main:app --reload</code>
+               border-radius:4px;padding:2px 6px;">streamlit run app/streamlit_app.py</code>
 </div>
 
 <div style="background:#fff;border:1px solid #DDD6CC;border-radius:7px;
             padding:1rem 1.25rem;margin-bottom:0.75rem;">
   <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;
-              color:#57534E;font-weight:600;margin-bottom:0.5rem;">3 · Start the UI</div>
+              color:#57534E;font-weight:600;margin-bottom:0.5rem;">3 · REST API (optional)</div>
   <code style="font-size:0.78rem;color:#6B1B2E;background:#FDF8F2;
-               border-radius:4px;padding:2px 6px;">streamlit run app/streamlit_app.py</code>
+               border-radius:4px;padding:2px 6px;">uvicorn src.api.main:app --reload</code>
 </div>
 
 <div style="background:#fff;border:1px solid #DDD6CC;border-radius:7px;padding:1rem 1.25rem;">

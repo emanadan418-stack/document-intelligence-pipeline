@@ -59,7 +59,10 @@ streamlit run app/streamlit_app.py
 
 Open http://localhost:8501 and upload a PDF contract.
 
-### 5. Or run the API
+### 5. Run the REST API (optional)
+
+The FastAPI backend is an independent interface — the Streamlit app imports `src.*` directly
+and does not require the API server.
 
 ```bash
 uvicorn src.api.main:app --reload
@@ -180,22 +183,102 @@ The CUAD dataset is released under the
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 license.  You must give appropriate credit when using or distributing CUAD data.
 
-## GitHub Setup
+## Deployment
+
+### Local (fully functional)
 
 ```bash
-# From the project root
-git init
-git add .
-git commit -m "Initial commit: Document Intelligence Pipeline"
+# 1. Pull a model
+ollama pull llama3.2:3b
 
-# Create the repo on GitHub first, then:
-git remote add origin https://github.com/YOUR_USERNAME/document-intelligence-pipeline.git
-git branch -M main
-git push -u origin main
+# 2. Start the app
+streamlit run app/streamlit_app.py
 ```
 
+All features — extraction, evaluation, JSON download — work as expected.
+
+### Streamlit Community Cloud
+
+Python code and dependencies deploy normally. **Hard blocker: Ollama.**
+Streamlit's cloud containers cannot run a local LLM server. The app displays
+"Ollama unavailable" and blocks extraction/evaluation until a reachable Ollama
+endpoint is configured.
+
+**Workaround**: host Ollama on a VPS or home server and set the environment variable:
+
+```
+OLLAMA_BASE_URL = https://your-ollama-server.example.com
+```
+
+Set this in Streamlit's "Secrets" panel (`.streamlit/secrets.toml` locally).
+Point `OLLAMA_MODEL` to a model already pulled on that server.
+
+### Self-hosted (Docker Compose)
+
+Run Ollama and Streamlit as separate containers on the same host:
+
+```yaml
+# docker-compose.yml (example — not committed to repo)
+services:
+  ollama:
+    image: ollama/ollama
+    ports: ["11434:11434"]
+    volumes: ["ollama_data:/root/.ollama"]
+
+  app:
+    build: .
+    ports: ["8501:8501"]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2:3b
+    command: streamlit run app/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+    depends_on: [ollama]
+
+volumes:
+  ollama_data:
+```
+
+Add a minimal `Dockerfile`:
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8501
+CMD ["streamlit", "run", "app/streamlit_app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+```
+
+### Deployment checklist
+
+| Item | Status |
+|------|--------|
+| `requirements.txt` up to date | ✅ |
+| `.streamlit/config.toml` present (required for theme) | ✅ |
+| No hardcoded secrets | ✅ |
+| Config via environment variables | ✅ |
+| Ollama accessible at `OLLAMA_BASE_URL` | ⚠ user must provide |
+| CUAD dataset (evaluation only) | ⚠ download separately |
+
+## Environment Variables
+
+All configuration is via environment variables. Copy `.env.example` to `.env` and edit as needed.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama server endpoint |
+| `OLLAMA_MODEL` | `llama3.2:3b` | Model name (must be pulled on that server) |
+| `OLLAMA_TIMEOUT` | `120` | Request timeout in seconds |
+| `OLLAMA_MAX_TOKENS` | `4096` | Max tokens in LLM response |
+| `LOG_LEVEL` | `INFO` | Logging verbosity (`DEBUG`/`INFO`/`WARNING`/`ERROR`) |
+| `CUAD_DATA_DIR` | `./data/cuad` | Path to CUAD dataset directory |
+| `RESULTS_DIR` | `./data/results` | Path for benchmark output files |
+
+`.streamlit/secrets.toml` can also hold these values when deploying to Streamlit Community Cloud.
+
 The `.gitignore` excludes `data/cuad/CUAD_v1.json` (38 MB, CC BY 4.0 — download separately),
-`.env`, `.playwright-cli/`, and internal planning files.
+`.env`, `.streamlit/secrets.toml`, `.playwright-cli/`, and internal planning files.
 
 ## Project Structure
 

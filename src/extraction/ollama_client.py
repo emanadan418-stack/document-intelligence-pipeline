@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_BASE_URL = "http://localhost:11434"
 DEFAULT_MODEL = "llama3.2:3b"
 DEFAULT_TIMEOUT = 120
+DEFAULT_MAX_TOKENS = 4096
 
 
 class OllamaError(Exception):
@@ -36,10 +37,12 @@ class OllamaClient:
         base_url: Optional[str] = None,
         model: Optional[str] = None,
         timeout: int = DEFAULT_TIMEOUT,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
     ) -> None:
         self.base_url = (base_url or os.getenv("OLLAMA_BASE_URL", DEFAULT_BASE_URL)).rstrip("/")
         self.model = model or os.getenv("OLLAMA_MODEL", DEFAULT_MODEL)
         self.timeout = int(os.getenv("OLLAMA_TIMEOUT", timeout))
+        self.max_tokens = int(os.getenv("OLLAMA_MAX_TOKENS", max_tokens))
 
     def is_available(self) -> bool:
         """Return True if the Ollama server is reachable."""
@@ -64,7 +67,7 @@ class OllamaClient:
         prompt: str,
         system: Optional[str] = None,
         temperature: float = 0.0,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
     ) -> str:
         """
         Call the /api/generate endpoint and return the full response text.
@@ -77,7 +80,7 @@ class OllamaClient:
             "stream": False,
             "options": {
                 "temperature": temperature,
-                "num_predict": max_tokens,
+                "num_predict": max_tokens if max_tokens is not None else self.max_tokens,
             },
         }
         if system:
@@ -106,7 +109,7 @@ class OllamaClient:
         self,
         messages: list[dict],
         temperature: float = 0.0,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
     ) -> str:
         """
         Call the /api/chat endpoint with a list of messages.
@@ -119,7 +122,7 @@ class OllamaClient:
             "stream": False,
             "options": {
                 "temperature": temperature,
-                "num_predict": max_tokens,
+                "num_predict": max_tokens if max_tokens is not None else self.max_tokens,
             },
         }
 
